@@ -1,0 +1,100 @@
+\section{Abertura}
+
+\begin{frame}{No Princípio era o Verbo...}
+\begin{columns}[c]
+  \begin{column}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=0.7\textheight, keepaspectratio]{Plotinos.jpg}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \small
+    \begin{block}{Motif}
+    \begin{center}
+    \textbf{\emph{"Quanto às coisas existem como formas no mundo sensível, estas provêm do mundo inteligível. Quanto às que não existem lá, também não existem aqui. Portanto, nada do que é contrário à natureza está no mundo inteligível, assim como nada do que é contrário à arte está nas artes."}}
+    \end{center}
+    \raggedleft{\footnotesize Plotino, Enéada V, 9 [5], cap. 12}
+    \end{block}
+  \end{column}
+\end{columns}
+\note{[2 min] Abertura filosófica: o ideal (inteligível) e o físico (sensível). Ligar ao ponto ideal e à marca física.}
+\end{frame}
+
+\begin{frame}{Pergunta condutora}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\vspace{1.5em}
+
+\textbf{Como encontrar a posição da garra} quando conhecemos os \textbf{comprimentos dos elos} e os \textbf{ângulos das juntas}?
+
+\vspace{1em}
+
+Vamos responder primeiro com um braço de \textbf{dois elos} no plano. O robô de seis eixos fecha a aula.
+\end{column}
+\begin{column}{0.58\textwidth}
+\begin{center}\robo{1}\end{center}
+\end{column}
+\end{columns}
+\note{[3 min] Mostrar o robô como motivação; não derivar nada ainda. Retomar esta figura no encerramento.}
+\end{frame}
+
+\begin{frame}{Diagnóstico: três perguntas sobre um desenho}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{tikzpicture}[scale=0.78]
+  \draw[step=1, gray!40, very thin] (0,0) grid (7,5);
+  \draw[->, thick] (0,0)--(7.5,0) node[right] {$x$};
+  \draw[->, thick] (0,0)--(0,5.4) node[above] {$y$};
+  \foreach \i in {1,...,7}{\node[below, font=\scriptsize] at (\i,0) {\i};}
+  \foreach \j in {1,...,5}{\node[left, font=\scriptsize] at (0,\j) {\j};}
+  \draw[thick, blue!60!black] (1,1)--(5,1)--(5,4)--cycle;
+  \fill (1,1) circle (2pt) node[above left] {$A$};
+  \fill (5,1) circle (2pt) node[below right] {$C$};
+  \fill (5,4) circle (2pt) node[above right] {$B$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.52\textwidth}
+\vspace{1em}
+\begin{enumerate}
+\tightlist
+\item \textbf{Leia} as coordenadas do ponto $B$.
+\item \textbf{Identifique} o vértice em que o ângulo é reto.
+\item \textbf{Estime} a distância entre $A$ e $B$.
+\end{enumerate}
+\end{column}
+\end{columns}
+\note{[3 min] Respostas: B = (5, 4); ângulo reto em C; AB = 5. Use para calibrar o ritmo.}
+\end{frame}
+
+\begin{frame}{Objetivos e roteiro (3 horas)}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+Ao final, cada participante deve conseguir:
+\begin{enumerate}
+\tightlist
+\item \textbf{Localizar} um ponto em um referencial e calcular distâncias.
+\item \textbf{Calcular} a posição da garra de um braço plano a partir dos elos e dos ângulos.
+\item \textbf{Determinar} o alcance do braço e as duas configurações que levam a uma posição dada.
+\item \textbf{Distinguir} configuração, movimento e forças.
+\end{enumerate}
+\end{column}
+\begin{column}{0.45\textwidth}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Bloco & Min \\
+\midrule
+Problema, diagnóstico, objetivos & 10 \\
+Fundamentos geométricos & 35 \\
+Euclides e Aristóteles & 20 \\
+Pausa & 10 \\
+Newton e movimento & 20 \\
+Aplicação guiada & 35 \\
+Atividade em duplas & 35 \\
+Síntese e referências & 15 \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\note{[2 min] Total 180 min: 10 + 35 + 20 + 10 + 20 + 35 + 35 + 15.}
+\end{frame}
+

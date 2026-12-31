@@ -1,0 +1,30 @@
+% -----------------------------------------------------------------------------
+% Geometria Euclidiana Aplicada na Engenharia -- arquivo principal
+% Compilar a partir da raiz do projeto: latexmk -pdf Geometria-Aplicada.tex
+% -----------------------------------------------------------------------------
+\input{tex/preambulo/01-classe-e-pacotes}
+\input{tex/preambulo/02-tema-e-idioma}
+\input{tex/preambulo/03-estilos-e-codigo}
+\input{tex/preambulo/04-macros}
+\graphicspath{{assets/imagens/}}
+\input{tex/preambulo/05-metadados}
+
+\begin{document}
+\frame{\titlepage}
+
+\input{tex/secoes/01-abertura}
+\input{tex/secoes/02-fundamentos-geometricos}
+\input{tex/secoes/03-euclides-e-aristoteles}
+\input{tex/secoes/04-pausa}
+\input{tex/secoes/05-newton-e-movimento}
+\input{tex/secoes/06-braco-plano-ao-robo}
+\input{tex/secoes/07-atividade}
+\input{tex/secoes/08-sintese}
+
+\appendix
+
+\input{tex/apendice/01-produto-de-exponenciais}
+\input{tex/apendice/02-jacobiano-espacial}
+\input{tex/apendice/03-codigo-python}
+
+\end{document}

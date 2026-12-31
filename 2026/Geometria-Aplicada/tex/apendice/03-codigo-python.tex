@@ -1,0 +1,41 @@
+\begin{frame}[fragile]{Complemento: código em Python (1/2), interseção e posição direta}
+\begin{lstlisting}
+import math
+
+def intersecao(r, s):
+    # retas a*x + b*y = c; devolve (x, y) ou None se paralelas
+    (a1, b1, c1), (a2, b2, c2) = r, s
+    D = a1*b2 - a2*b1
+    if abs(D) < 1e-9:
+        return None
+    return ((c1*b2 - c2*b1)/D, (a1*c2 - a2*c1)/D)
+
+def garra(L1, L2, th1, th2):
+    # posicao da garra (cm); angulos em graus, anti-horario
+    t1, t12 = math.radians(th1), math.radians(th1 + th2)
+    return (L1*math.cos(t1) + L2*math.cos(t12),
+            L1*math.sin(t1) + L2*math.sin(t12))
+
+print(intersecao((1, 1, 7), (1, -1, 1)))   # (4.0, 3.0)
+print(garra(30, 20, 0, 180))               # (10.0, ~0.0)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Complemento: código em Python (2/2), posição inversa}
+\begin{lstlisting}
+def inversa(L1, L2, x, y):
+    # devolve [(th1, th2), (th1, th2)] em graus, ou None se fora do alcance
+    c2 = (x*x + y*y - L1*L1 - L2*L2) / (2*L1*L2)
+    if abs(c2) > 1:
+        return None
+    solucoes = []
+    for sinal in (+1, -1):
+        th2 = sinal * math.acos(c2)
+        th1 = math.atan2(y, x) - math.atan2(L2*math.sin(th2), L1 + L2*math.cos(th2))
+        solucoes.append((math.degrees(th1), math.degrees(th2)))
+    return solucoes
+
+print(inversa(30, 20, 40, 10))   # [(-13.18, 70.53), (41.25, -70.53)]
+print(inversa(30, 20, 45, 35))   # None: fora do alcance
+\end{lstlisting}
+\end{frame}

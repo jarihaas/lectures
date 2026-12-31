@@ -1,0 +1,1033 @@
+\documentclass[11pt,ignorenonframetext,aspectratio=169]{beamer}
+\usepackage{pgfpages}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+\else
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{Antibes}
+\setbeamertemplate{navigation symbols}{}
+\widowpenalties 1 10000
+\raggedbottom
+\usepackage{booktabs,array}
+\usepackage{listings}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes,arrows.meta}
+\ifLuaTeX
+  \usepackage[bidi=basic]{babel}
+\else
+  \usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{brazilian}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Geometria Euclidiana Aplicada na Engenharia},pdfauthor={João Henrique Jari}}
+\setbeamertemplate{caption}[numbered]
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\definecolor{codebg}{RGB}{245,245,245}
+\definecolor{ptcolor}{RGB}{194,65,12}
+\lstset{
+  language=Python,
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!50!black},
+  stringstyle=\color{red!70!black},
+  breaklines=true,
+  frame=single,
+  showstringspaces=false
+}
+% marca do ponto: apenas um sinal grafico
+\newcommand{\ponto}[1]{\fill[ptcolor] (#1) circle (1.4pt)}
+% esquema proprio do manipulador de seis eixos
+\newcommand{\robo}[1]{%
+\begin{tikzpicture}[scale=#1, every node/.style={font=\small}]
+  \fill[gray!60] (-0.7,-0.3) rectangle (0.7,0);
+  \node[below] at (0,-0.3) {Base $S$};
+  \draw[line width=4pt, blue!60!black, line cap=round]
+    (0,0.5)--(0,1.8)--(1.9,3.0)--(3.3,3.0)--(4.0,2.5)--(4.6,2.0);
+  \draw[line width=4pt, gray!70] (0,0)--(0,0.5);
+  \foreach \x/\y/\n in {0/0.5/1, 0/1.8/2, 1.9/3.0/3, 3.3/3.0/4, 4.0/2.5/5, 4.6/2.0/6}{
+    \draw[fill=white, thick] (\x,\y) circle (0.17) node[font=\scriptsize] {\n};}
+  \draw[-{Stealth}, thick, ptcolor] (4.6,2.0)--(5.3,1.55) node[right] {Ferramenta $T$};
+\end{tikzpicture}}
+% braco plano (L1 = 30 cm, L2 = 20 cm, theta2 = 112 graus); 1 unidade = 10 cm
+\newcommand{\bracoplano}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \coordinate (J) at (3,0);
+  \coordinate (E) at (4.1,0);
+  \coordinate (G) at (2.25,1.85);
+  \draw[->] (-0.4,0)--(4.6,0) node[right] {$x$};
+  \draw[->] (0,-0.4)--(0,3.0) node[above] {$y$};
+  \draw[line width=3pt, blue!60!black, line cap=round] (0,0)--(J);
+  \draw[line width=3pt, ptcolor, line cap=round] (J)--(G);
+  \draw[fill=white, thick] (0,0) circle (0.12);
+  \draw[fill=white, thick] (J) circle (0.12);
+  \fill (G) circle (0.08);
+  \node[below] at (1.5,-0.1) {$L_1 = 30$ cm};
+  \node[left] at (2.5,1.0) {$L_2 = 20$ cm};
+  \node[above left] at (0,0) {Base $(0,0)$};
+  \node[above] at (G) {Garra $(22{,}5;\, 18{,}5)$ cm};
+  \pic[draw, "$\theta_2$", angle radius=6mm, angle eccentricity=1.6] {angle=E--J--G};
+\end{tikzpicture}}
+% esquema da construcao poligonal de Newton com n segmentos
+\newcommand{\poligono}[1]{%
+\begin{tikzpicture}[scale=0.75]
+  \draw[gray, dashed] (20:2.6) arc (20:140:2.6);
+  \pgfmathtruncatemacro{\nm}{#1-1}
+  \foreach \i in {0,...,\nm}{
+    \pgfmathsetmacro{\a}{20+120*\i/#1}
+    \pgfmathsetmacro{\b}{20+120*(\i+1)/#1}
+    \draw[thick, blue!60!black] (\a:2.6) -- (\b:2.6);
+    \draw[thin] (0,0) -- (\a:2.6);}
+  \draw[thin] (0,0) -- (140:2.6);
+  \fill (0,0) circle (1.5pt) node[below] {$C$};
+\end{tikzpicture}}
+
+\title{Geometria Euclidiana Aplicada na Engenharia}
+\subtitle{Dos Fundamentos Geométricos da Filosofia Natural}
+\author{João Henrique Jari}
+\date{2026}
+\institute{Semana Acadêmica -- UFSM -- Campus Cachoeira do Sul \and JAI -- Jornada Acadêmica Integrada}
+
+\begin{document}
+\frame{\titlepage}
+
+\section{Abertura}
+
+\begin{frame}{No Princípio era o Verbo...}
+\begin{columns}[c]
+  \begin{column}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=0.7\textheight, keepaspectratio]{Plotinos.jpg}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \small
+    \begin{block}{Motif}
+    \begin{center}
+    \textbf{\emph{"Quanto às coisas existem como formas no mundo sensível, estas provêm do mundo inteligível. Quanto às que não existem lá, também não existem aqui. Portanto, nada do que é contrário à natureza está no mundo inteligível, assim como nada do que é contrário à arte está nas artes."}}
+    \end{center}
+    \raggedleft{\footnotesize Plotino, Enéada V, 9 [5], cap. 12}
+    \end{block}
+  \end{column}
+\end{columns}
+\note{[2 min] Abertura filosófica: o ideal (inteligível) e o físico (sensível). Ligar ao ponto ideal e à marca física.}
+\end{frame}
+
+\begin{frame}{Pergunta condutora}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\vspace{1.5em}
+
+\textbf{Como encontrar a posição da garra} quando conhecemos os \textbf{comprimentos dos elos} e os \textbf{ângulos das juntas}?
+
+\vspace{1em}
+
+Vamos responder primeiro com um braço de \textbf{dois elos} no plano. O robô de seis eixos fecha a aula.
+\end{column}
+\begin{column}{0.58\textwidth}
+\begin{center}\robo{1}\end{center}
+\end{column}
+\end{columns}
+\note{[3 min] Mostrar o robô como motivação; não derivar nada ainda. Retomar esta figura no encerramento.}
+\end{frame}
+
+\begin{frame}{Diagnóstico: três perguntas sobre um desenho}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{tikzpicture}[scale=0.78]
+  \draw[step=1, gray!40, very thin] (0,0) grid (7,5);
+  \draw[->, thick] (0,0)--(7.5,0) node[right] {$x$};
+  \draw[->, thick] (0,0)--(0,5.4) node[above] {$y$};
+  \foreach \i in {1,...,7}{\node[below, font=\scriptsize] at (\i,0) {\i};}
+  \foreach \j in {1,...,5}{\node[left, font=\scriptsize] at (0,\j) {\j};}
+  \draw[thick, blue!60!black] (1,1)--(5,1)--(5,4)--cycle;
+  \fill (1,1) circle (2pt) node[above left] {$A$};
+  \fill (5,1) circle (2pt) node[below right] {$C$};
+  \fill (5,4) circle (2pt) node[above right] {$B$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.52\textwidth}
+\vspace{1em}
+\begin{enumerate}
+\tightlist
+\item \textbf{Leia} as coordenadas do ponto $B$.
+\item \textbf{Identifique} o vértice em que o ângulo é reto.
+\item \textbf{Estime} a distância entre $A$ e $B$.
+\end{enumerate}
+\end{column}
+\end{columns}
+\note{[3 min] Respostas: B = (5, 4); ângulo reto em C; AB = 5. Use para calibrar o ritmo.}
+\end{frame}
+
+\begin{frame}{Objetivos e roteiro (3 horas)}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+Ao final, cada participante deve conseguir:
+\begin{enumerate}
+\tightlist
+\item \textbf{Localizar} um ponto em um referencial e calcular distâncias.
+\item \textbf{Calcular} a posição da garra de um braço plano a partir dos elos e dos ângulos.
+\item \textbf{Determinar} o alcance do braço e as duas configurações que levam a uma posição dada.
+\item \textbf{Distinguir} configuração, movimento e forças.
+\end{enumerate}
+\end{column}
+\begin{column}{0.45\textwidth}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Bloco & Min \\
+\midrule
+Problema, diagnóstico, objetivos & 10 \\
+Fundamentos geométricos & 35 \\
+Euclides e Aristóteles & 20 \\
+Pausa & 10 \\
+Newton e movimento & 20 \\
+Aplicação guiada & 35 \\
+Atividade em duplas & 35 \\
+Síntese e referências & 15 \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\note{[2 min] Total 180 min: 10 + 35 + 20 + 10 + 20 + 35 + 35 + 15.}
+\end{frame}
+
+\section{Fundamentos geométricos}
+
+\begin{frame}{Ponto ideal e marca física}
+\begin{center}
+\begin{tikzpicture}[scale=0.9, every node/.style={font=\small}]
+  % vista superior
+  \draw[thick] (0,0) rectangle (4,2.4);
+  \draw[thick] (2,1.2) circle (0.55);
+  \draw[dash dot, ptcolor] (-0.3,1.2)--(4.3,1.2);
+  \draw[dash dot, ptcolor] (2,-0.3)--(2,2.7);
+  \ponto{2,1.2};
+  \node[above right, ptcolor] at (2,1.2) {centro};
+  \node at (2,0.35) {$\varnothing\,10$ mm};
+  \node[below] at (2,-0.3) {vista superior};
+  % vista lateral
+  \draw[thick] (6,0) rectangle (10,0.7);
+  \draw[dashed] (7.45,0)--(7.45,0.7);
+  \draw[dashed] (8.55,0)--(8.55,0.7);
+  \draw[dash dot, ptcolor] (8,-0.3)--(8,1.2) node[above] {eixo nominal};
+  \draw[ultra thick] (5.7,0)--(10.3,0) node[right] {plano de apoio};
+  \node[below] at (8,-0.4) {vista lateral};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\tightlist
+\item \textbf{Ponto:} posição idealizada, representada por coordenadas. O \textbf{centro} do furo é um ponto ideal sobre o \textbf{eixo nominal}.
+\item O furo físico é uma \textbf{marca com tamanho}: ela só se aproxima do ponto, dentro de uma tolerância.
+\end{itemize}
+\note{[4 min]}
+\end{frame}
+
+\begin{frame}{Tolerância, resolução e precisão}
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \draw[->] (-0.3,0)--(7.3,0) node[right] {mm};
+  \fill[ptcolor!20] (1.5,-0.25) rectangle (5.5,0.25);
+  \draw[thick] (1.5,-0.4)--(1.5,0.4) node[above] {$39{,}8$};
+  \draw[thick] (3.5,-0.4)--(3.5,0.4) node[above] {$40{,}0$};
+  \draw[thick] (5.5,-0.4)--(5.5,0.4) node[above] {$40{,}2$};
+  \node[below] at (3.5,-0.45) {cota $40{,}0 \pm 0{,}2$ mm: zona de tolerância};
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\tightlist
+\item \textbf{Tolerância} (projeto): variação admissível da cota.
+\item \textbf{Resolução} (instrumento): menor variação da grandeza que produz variação perceptível na indicação.
+\item \textbf{Precisão de medição:} concordância entre medições repetidas. O erro sistemático afeta a \textbf{exatidão}, não a precisão.
+\end{itemize}
+\footnotesize Fonte: JCGM 200:2012 (VIM).
+\note{[3 min] Insistir: tolerância é do projeto; resolução e precisão são do instrumento e do processo de medição.}
+\end{frame}
+
+\begin{frame}{Leitura de desenhos: cotas, referência e centro do furo}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{tikzpicture}[scale=0.68, every node/.style={font=\small}]
+  \draw[thick] (0,0) rectangle (8,5);
+  \draw[thick] (3,2.5) circle (0.5);
+  \draw[dash dot, ptcolor] (3,-0.3)--(3,5.3);
+  \draw[dash dot, ptcolor] (-0.3,2.5)--(8.3,2.5);
+  \ponto{3,2.5};
+  \node at (3,3.45) {$\varnothing\,10$};
+  % cotas horizontais
+  \draw[thin] (0,0)--(0,-2.0); \draw[thin] (8,0)--(8,-1.1); \draw[thin] (3,-0.3)--(3,-2.0);
+  \draw[<->] (0,-0.9)--(8,-0.9) node[midway, above] {80};
+  \draw[<->] (0,-1.8)--(3,-1.8) node[midway, above] {30};
+  % cotas verticais
+  \draw[thin] (8,0)--(9.1,0); \draw[thin] (8,5)--(9.1,5);
+  \draw[<->] (8.9,0)--(8.9,5) node[midway, right] {50};
+  \draw[thin] (0,0)--(-1.1,0); \draw[thin] (-0.3,2.5)--(-1.1,2.5);
+  \draw[<->] (-0.9,0)--(-0.9,2.5) node[midway, left] {25};
+  \node[font=\scriptsize] at (4,-2.4) {cotas em mm};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{itemize}
+\tightlist
+\item \textbf{Cotas} medem distâncias entre linhas: arestas e linhas de centro.
+\item O canto inferior esquerdo é a \textbf{referência}: faz o papel de origem $O$.
+\item O centro do furo está em $(30;\,25)$ mm em relação a $O$.
+\item \textbf{Unidade} sempre explícita.
+\item $\varnothing\,10$: tamanho da \textbf{marca}, não do ponto.
+\end{itemize}
+\end{column}
+\end{columns}
+\note{[4 min] Pedir à turma: ``onde está o centro do furo?'' e ``quais linhas definem esse ponto?'' (as duas linhas de centro).}
+\end{frame}
+
+\begin{frame}{Ponto, reta, segmento, plano e ângulo}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\begin{itemize}
+\tightlist
+\item \textbf{Ponto:} posição idealizada, dada por coordenadas.
+\item \textbf{Reta:} um ponto de passagem $\mathbf{p}_0$ e uma direção \textbf{não nula} $\mathbf{d}$: $\mathbf{r}(t) = \mathbf{p}_0 + t\,\mathbf{d}$.
+\item \textbf{Segmento:} trecho entre dois pontos. Modela o \textbf{elo físico}, abstraindo as imperfeições do material.
+\item \textbf{Plano:} determinado por três pontos não colineares.
+\item \textbf{Ângulo:} abertura entre duas direções.
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \coordinate (O) at (0.223,0); \coordinate (B) at (1.6,0); \coordinate (C) at (1.2,0.946);
+  \draw[thick] (-1,0)--(4.2,0) node[right] {$r$};
+  \draw[thick] (-0.5,-0.7)--(2.6,2.3) node[above] {$s$};
+  \pic[draw, "$\theta$", angle radius=6mm] {angle=B--O--C};
+  \ponto{3,0}; \node[below] at (3,0) {$\mathbf{p}_0$};
+  \draw[-{Stealth}, thick, ptcolor] (3,0)--(3.9,0) node[midway, above] {$\mathbf{d}$};
+  \draw[ultra thick, blue!60!black] (0.3,-1.1)--(3.5,-1.1);
+  \ponto{0.3,-1.1}; \ponto{3.5,-1.1};
+  \node[below] at (1.9,-1.1) {segmento $AB$ (elo)};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{[3 min]}
+\end{frame}
+
+\begin{frame}{Paralelismo, perpendicularidade e distância}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{itemize}
+\tightlist
+\item \textbf{Paralelas distintas:} coplanares e sem ponto comum. Se $D$ é a distância entre elas, $D > 0$.
+\item \textbf{Perpendiculares:} formam $90^\circ$. A menor distância de um ponto a uma reta é medida na perpendicular.
+\item \textbf{Reversas} (só em 3D): \textbf{não coplanares} e sem ponto comum. Não são paralelas.
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \draw[gray] (0,0) rectangle (3,1.6);
+  \draw[gray] (1.1,0.8) rectangle (4.1,2.4);
+  \foreach \p/\q in {{0,0}/{1.1,0.8}, {3,0}/{4.1,0.8}, {3,1.6}/{4.1,2.4}, {0,1.6}/{1.1,2.4}}{
+    \draw[gray] (\p)--(\q);}
+  \draw[very thick, ptcolor] (0,0)--(3,0) node[midway, below] {$r$};
+  \draw[very thick, blue!60!black] (1.1,0.8)--(1.1,2.4) node[midway, left] {$s$};
+\end{tikzpicture}
+
+\centering\footnotesize $r$ e $s$ são reversas.
+\end{column}
+\end{columns}
+\note{[4 min] Demonstração com dois lápis no ar: não se encontram e não são paralelos.}
+\end{frame}
+
+\begin{frame}{Referencial: origem, eixos, unidades e deslocamentos}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+\tightlist
+\item A \textbf{origem} e os \textbf{eixos} fixam o referencial.
+\item \textbf{Unidades} explícitas: aqui, centímetros.
+\item Posição: par ordenado $(x, y)$.
+\item \textbf{Vetor de deslocamento:} $\vec{d} = Q - P = (\Delta x,\, \Delta y) = (3,\,2)$.
+\item \textbf{Translação:} somar $\vec{d}$ a cada posição: $P' = P + \vec{d}$.
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tikzpicture}[scale=0.9, every node/.style={font=\small}]
+  \draw[->, thick] (-0.3,0)--(5.5,0) node[right] {$x$ (cm)};
+  \draw[->, thick] (0,-0.3)--(0,3.8) node[above] {$y$ (cm)};
+  \node[below left] at (0,0) {$O$};
+  \foreach \i in {1,...,5}{\draw (\i,0.07)--(\i,-0.07);}
+  \foreach \j in {1,2,3}{\draw (0.07,\j)--(-0.07,\j);}
+  \coordinate (P) at (1,1); \coordinate (Q) at (4,3);
+  \draw[-{Stealth}, thick, ptcolor] (P)--(Q) node[midway, above left] {$\vec{d}$};
+  \ponto{P}; \ponto{Q};
+  \node[below right] at (P) {$P$}; \node[above right] at (Q) {$Q$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{[3 min]}
+\end{frame}
+
+\begin{frame}{Seno e cosseno por projeções}
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\begin{tikzpicture}[scale=2.2, every node/.style={font=\small}]
+  \coordinate (O) at (0,0); \coordinate (P) at (35:1);
+  \coordinate (Px) at (P |- O); \coordinate (Py) at (O |- P);
+  \draw[->] (-0.2,0)--(1.25,0) node[right] {$x$};
+  \draw[->] (0,-0.2)--(0,1.2) node[above] {$y$};
+  \draw[gray] (0:1) arc (0:90:1);
+  \draw[thick, blue!60!black] (O)--(P) node[midway, above left] {$1$};
+  \draw[dashed, ptcolor] (P)--(Px) node[below] {$\cos\theta$};
+  \draw[dashed, ptcolor] (P)--(Py) node[left] {$\sin\theta$};
+  \pic[draw, "$\theta$", angle radius=5mm] {angle=Px--O--P};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.58\textwidth}
+\begin{itemize}
+\tightlist
+\item $\cos\theta$ e $\sin\theta$ são as \textbf{projeções} sobre $x$ e $y$ de um segmento de comprimento $1$.
+\item Para um elo de comprimento $L$: \[(x,\,y) = (L\cos\theta,\; L\sin\theta).\]
+\item Exemplo: $L = 20$ cm, $\theta = 30^\circ$ dá $(17{,}3;\ 10{,}0)$ cm.
+\item \textbf{Rotação} de $(x, y)$ por $\theta$ em torno da origem: $x' = x\cos\theta - y\sin\theta$, $\ y' = x\sin\theta + y\cos\theta$.
+\end{itemize}
+\end{column}
+\end{columns}
+\note{[4 min] Não é para decorar: seno e cosseno são projeções.}
+\end{frame}
+
+\begin{frame}{A reta sem pontos: equação e interseção}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+\begin{itemize}
+\tightlist
+\item Uma reta é dada por $a\,x + b\,y = c$: guarda \textbf{direção e posição}, não uma lista de pontos.
+\item Duas retas $r_1: a_1x + b_1y = c_1$ e $r_2: a_2x + b_2y = c_2$. Seja $D = a_1b_2 - a_2b_1$.
+\item Se $D \neq 0$, o ponto \textbf{nasce} do encontro:
+\[x = \frac{c_1b_2 - c_2b_1}{D}, \qquad y = \frac{a_1c_2 - a_2c_1}{D}.\]
+\item Se $D = 0$: paralelas (ou coincidentes). \textbf{Não há ponto único.}
+\end{itemize}
+\vspace{0.3em}
+\textbf{Exemplo:} $x + y = 7$ e $x - y = 1$ dão $D = -2$ e $P = (4,\,3)$. Já $x + y = 7$ e $x + y = 3$ dão $D = 0$.
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{tikzpicture}[scale=0.55, every node/.style={font=\small}]
+  \draw[->] (-0.3,0)--(7.8,0) node[right] {$x$};
+  \draw[->] (0,-1.3)--(0,7.8) node[above] {$y$};
+  \draw[thick, blue!60!black] (0,7)--(7,0) node[near start, right] {$x+y=7$};
+  \draw[thick, green!50!black] (0,-1)--(7,6) node[near end, right] {$x-y=1$};
+  \ponto{4,3}; \node[ptcolor, right] at (4,3) {$P(4,3)$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{[5 min] A reta é o dado; o ponto é resultado. Esta é a ideia que o laboratório usa em código.}
+\end{frame}
+
+\begin{frame}{Exercício rápido: retas e pontos}
+\begin{enumerate}
+\item Determine o ponto de encontro de $2x + y = 8$ e $x - y = 1$.
+\item As retas $2x + y = 8$ e $4x + 2y = 3$ se encontram? Justifique com $D$.
+\item Calcule a distância entre $A = (1,\,1)$ e $B = (5,\,4)$.
+\end{enumerate}
+\vspace{0.6em}
+\textbf{Tempo:} 5 minutos, em duplas.
+\note{Respostas. (1) D = -3, P = (3, 2). (2) D = 0 e os termos independentes não são proporcionais: paralelas distintas, sem ponto. (3) Pitágoras: raiz de 4 ao quadrado mais 3 ao quadrado, igual a 5.}
+\end{frame}
+
+\section{Euclides e Aristóteles}
+
+\begin{frame}{Ponto e linha em Euclides}
+\begin{columns}[c]
+  \begin{column}{0.5\textwidth}
+    \emph{Elementos}, Livro I, Definições I a III:
+    \vspace{0.4em}
+    \begin{enumerate}
+    \tightlist
+    \item \textbf{Ponto} é aquilo que não tem partes.
+    \item \textbf{Linha} é comprimento sem largura.
+    \item As \textbf{extremidades de uma linha} são pontos.
+    \end{enumerate}
+    \vspace{0.6em}
+    O ponto já aparece aqui como \textbf{limite} da linha.
+    \vspace{0.6em}
+
+    \footnotesize Euclides, \emph{Os Elementos}, trad. Irineu Bicudo (UNESP, 2009).
+  \end{column}
+  \begin{column}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=0.7\textheight, keepaspectratio]{Euclid.jpg}
+  \end{column}
+\end{columns}
+\note{[3 min]}
+\end{frame}
+
+\begin{frame}{Os cinco postulados (resumo)}
+\begin{enumerate}
+\tightlist
+\item É possível traçar uma reta ligando dois pontos.
+\item Um segmento pode ser prolongado indefinidamente.
+\item Dado um centro e um raio, pode-se traçar uma circunferência.
+\item Todos os ângulos retos são iguais.
+\item \textbf{Postulado das paralelas:} por um ponto fora de uma reta passa uma única paralela a ela.
+\end{enumerate}
+\vspace{0.6em}
+Usamos o \textbf{1} nas retas por dois pontos, o \textbf{3} nas circunferências do alcance do braço, e o \textbf{5} nos ângulos entre paralelas.
+\note{[3 min] Paráfrase dos postulados do Livro I.}
+\end{frame}
+
+\begin{frame}{Ponto e linha em Aristóteles}
+\begin{columns}[c]
+  \begin{column}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=0.7\textheight, keepaspectratio]{Aristoteles.jpg}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \emph{Física}, Livro VI, cap. I:
+    \begin{itemize}
+    \tightlist
+    \item O \textbf{contínuo} divide-se sempre em partes que ainda são divisíveis.
+    \item Pontos são indivisíveis: para se tocarem teriam de coincidir inteiros, e nunca formariam \textbf{extensão} lado a lado.
+    \item Logo, a linha \textbf{não é composta de pontos}.
+    \item O ponto é \textbf{limite}, \textbf{divisão} ou \textbf{interseção}, e nunca o ``tijolo'' da linha.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\note{[4 min] Contraste honesto: a matemática moderna (Cantor, Dedekind) trata a reta como conjunto de pontos e é consistente. Aqui adotamos a leitura aristotélica por seu valor didático.}
+\end{frame}
+
+\begin{frame}{Da visão filosófica à prática de engenharia}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+\tightlist
+\item \textbf{Ponto:} nó de treliça, centro de furo, marco topográfico. A marca desenhada é só um sinal.
+\item \textbf{Linha e segmento:} eixo de viga, aresta de peça; descritos por \textbf{equação e orientação}, sem listar pontos.
+\item \textbf{Modelagem computacional:} uma reta pode ser dada por $a\,x + b\,y = c$. O ponto de cruzamento \textbf{nasce} do encontro de duas retas.
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \draw[thick] (-0.3,0)--(4.6,0) node[right] {$r$};
+  \draw[thick] (1.2,-1.3)--(3.2,1.6) node[above] {$s$};
+  \coordinate (P) at (intersection of -0.3,0--4.6,0 and 1.2,-1.3--3.2,1.6);
+  \ponto{P}; \node[below right, ptcolor] at (P) {$P = r \cap s$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{[4 min]}
+\end{frame}
+
+\begin{frame}{Definição, postulado e proposição demonstrada}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\begin{block}{Definição}
+Objeto conceitual primário.
+
+\emph{Ponto é aquilo que não tem partes.} (Livro I, def. 1)
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{Postulado}
+Assumido sem demonstração.
+
+\emph{É possível traçar uma reta ligando dois pontos.} (Livro I, post. 1)
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{Proposição}
+Conclusão demonstrada.
+
+\emph{Livro I, prop. 47:} no triângulo retângulo, o quadrado do lado oposto ao ângulo reto é igual à soma dos quadrados dos outros dois.
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.6em}
+Vamos \textbf{usar} a proposição 47 para calcular distâncias, e a proposição 20 (desigualdade triangular) para o alcance do braço.
+\note{[3 min]}
+\end{frame}
+
+\begin{frame}{Para discutir (4 min)}
+\begin{itemize}
+\item Se a linha fosse feita de pontos, \textbf{quantos pontos cabem num traço de 1 mm}?
+\item Se não é feita de pontos, \textbf{o que é um ponto}?
+\item Em que situações da sua área o ponto é \textbf{marca}, e em quais é \textbf{limite} ou \textbf{interseção}?
+\end{itemize}
+\note{[4 min] Discussão aberta em duplas e depois com a turma.}
+\end{frame}
+
+\section{Pausa}
+
+\begin{frame}{Pausa (10 min)}
+\vspace{2em}
+\begin{center}
+\Large Retomamos com Newton e a descrição do movimento.
+\end{center}
+\note{Pedir que abram o JupyterLite durante a pausa: o primeiro carregamento é pesado.}
+\end{frame}
+
+\section{Newton e movimento}
+
+\begin{frame}{Primeira lei e referencial inercial}
+\begin{itemize}
+\tightlist
+\item \textbf{Primeira lei:} em um referencial inercial, se a força externa resultante é nula, uma partícula permanece em \textbf{repouso} ou em \textbf{movimento retilíneo uniforme}.
+\item \textbf{Espaço absoluto:} conceito histórico de Newton.
+\item Neste curso, $S$ é o \textbf{referencial fixo na base do robô}, tratado como inercial para os nossos fins.
+\item Toda posição ou velocidade só tem sentido \textbf{com o referencial indicado}.
+\end{itemize}
+\footnotesize Newton, \emph{Principia} (1687), Leis do Movimento.
+\note{[5 min] A Terra gira: a base do robô só é inercial de forma aproximada.}
+\end{frame}
+
+\begin{frame}{Segunda e terceira leis}
+\begin{itemize}
+\tightlist
+\item \textbf{Segunda lei:} a força resultante produz aceleração, $\mathbf{F} = m\,\mathbf{a}$ (massa constante). A aceleração tem a direção da força resultante.
+\item \textbf{Terceira lei:} as forças entre dois corpos têm mesmo módulo e sentidos opostos.
+\item \textbf{No braço:} o motor aplica um \textbf{torque} na junta; a reação atua na estrutura que o sustenta.
+\item Hoje ficamos na \textbf{geometria da configuração}. Forças e torques pertencem à dinâmica.
+\end{itemize}
+\footnotesize Newton, \emph{Principia} (1687), Leis II e III.
+\note{[5 min]}
+\end{frame}
+
+\begin{frame}{Lema I e Proposição I: do discreto ao contínuo}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\begin{itemize}
+\tightlist
+\item \textbf{Lema I} (Seção I): passagem ao limite de razões entre grandezas que tendem à igualdade.
+\item \textbf{Proposição I} (Seção II): com impulsos dirigidos a um centro $C$ em intervalos iguais, as áreas varridas são \textbf{proporcionais aos tempos} (lei das áreas).
+\item A construção é \textbf{poligonal}: com mais segmentos, o polígono se aproxima da trajetória curva.
+\end{itemize}
+\end{column}
+\begin{column}{0.27\textwidth}
+\begin{center}\poligono{4}\\[2pt]{\footnotesize 4 segmentos}\end{center}
+\end{column}
+\begin{column}{0.27\textwidth}
+\begin{center}\poligono{8}\\[2pt]{\footnotesize 8 segmentos}\end{center}
+\end{column}
+\end{columns}
+\footnotesize Esquemas ilustrativos, sem escala.
+\note{[5 min]}
+\end{frame}
+
+\begin{frame}{Configuração, movimento e forças}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\begin{block}{Configuração}
+\textbf{Onde está?}
+
+Ângulos $\theta_1, \theta_2$ e posição da garra.
+
+\emph{Foco desta aula.}
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{Movimento}
+\textbf{Como muda?}
+
+Velocidades $\dot\theta_1, \dot\theta_2$ e velocidade da garra.
+
+\emph{Jacobiano (apêndice).}
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{Forças}
+\textbf{Por que muda?}
+
+Forças e torques; leis de Newton.
+
+\emph{Fora do escopo.}
+\end{block}
+\end{column}
+\end{columns}
+\note{[5 min]}
+\end{frame}
+
+\section{Do braço plano ao robô}
+
+\begin{frame}{Braço plano: modelo, dados e hipóteses}
+\begin{columns}[T]
+\begin{column}{0.45\textwidth}
+\begin{itemize}
+\tightlist
+\item \textbf{Dados:} $L_1 = 30$ cm, $L_2 = 20$ cm.
+\item \textbf{Hipóteses:} elos rígidos; juntas rotativas ideais; movimento no plano $xy$.
+\item \textbf{Referencial:} base na origem; primeiro elo no sentido $+x$ para $\theta_1 = 0$.
+\item \textbf{Ângulos:} em graus, anti-horário. $\theta_2$ é medido \textbf{em relação ao primeiro elo}.
+\end{itemize}
+\end{column}
+\begin{column}{0.55\textwidth}
+\begin{center}\bracoplano\end{center}
+\centering\footnotesize 1 unidade do desenho = 10 cm; $\theta_1 = 0$, $\theta_2 = 112^\circ$.
+\end{column}
+\end{columns}
+\note{[4 min]}
+\end{frame}
+
+\begin{frame}{Cinemática direta como função pura}
+O modelo cinemático direto atua como uma \textbf{função pura} $f: \Theta \to \mathbb{R}^2$, mapeando o vetor de juntas em coordenadas espaciais determinísticas:
+\[f(\theta_1, \theta_2) = \begin{pmatrix} L_1\cos\theta_1 + L_2\cos(\theta_1 + \theta_2) \\ L_1\sin\theta_1 + L_2\sin(\theta_1 + \theta_2) \end{pmatrix}\]
+
+\vspace{0.2em}
+
+Com a composição de avaliações para $\theta_1 = 0$ e $\theta_2 = 112^\circ$:
+\begin{itemize}
+\tightlist
+\item Aplicação funcional: $f(0^\circ, 112^\circ) = (22{,}5;\ 18{,}5)$ cm.
+\item \textbf{Métrica de distância} (composição com a norma euclidiana): $\|f(\theta_1, \theta_2)\| \approx 29{,}2$ cm.
+\item \textbf{Orientação composta:} dada pelo operador somatório de fases $\theta_1 + \theta_2$.
+\end{itemize}
+
+\footnotesize Cf. Murray, Li e Sastry, cap. 3, § 3.1.
+\note{[5 min]}
+\end{frame}
+
+\begin{frame}{Exemplo resolvido: $\theta_1 = 30^\circ$ e $\theta_2 = 45^\circ$}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\small
+\begin{enumerate}
+\tightlist
+\item \textbf{Elo 1:} $J = (30\cos 30^\circ,\; 30\sin 30^\circ) = (25{,}98;\ 15{,}00)$ cm.
+\item \textbf{Direção absoluta do elo 2:} $\theta_1 + \theta_2 = 75^\circ$.
+\item \textbf{Elo 2:} $(20\cos 75^\circ,\; 20\sin 75^\circ) = (5{,}18;\ 19{,}32)$ cm.
+\item \textbf{Garra:} $G = J + \text{elo 2} = (31{,}16;\ 34{,}32)$ cm.
+\item \textbf{Conferência} (lei dos cossenos): $\|G\|^2 = L_1^2 + L_2^2 + 2L_1L_2\cos\theta_2 \approx 2148{,}5$, logo $\|G\| \approx 46{,}4$ cm.
+\end{enumerate}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
+  \coordinate (O) at (0,0); \coordinate (J) at (2.598,1.5); \coordinate (G) at (3.116,3.432);
+  \coordinate (B) at (1.2,0); \coordinate (E) at (3.551,2.05);
+  \draw[->] (-0.3,0)--(4.4,0) node[right] {$x$};
+  \draw[->] (0,-0.3)--(0,4.0) node[above] {$y$};
+  \draw[line width=3pt, blue!60!black, line cap=round] (O)--(J);
+  \draw[line width=3pt, ptcolor, line cap=round] (J)--(G);
+  \draw[fill=white, thick] (O) circle (0.1); \draw[fill=white, thick] (J) circle (0.1);
+  \fill (G) circle (0.07);
+  \pic[draw, "$\theta_1$", angle radius=8mm, angle eccentricity=1.5] {angle=B--O--J};
+  \pic[draw, "$\theta_2$", angle radius=6mm, angle eccentricity=1.6] {angle=E--J--G};
+  \node[right] at (G) {$G$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{[6 min] Fazer no quadro, passo a passo. A conferência com a lei dos cossenos mostra que a distância à base depende só de theta2.}
+\end{frame}
+
+\begin{frame}{Espaço de trabalho: o alcance do braço}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+\tightlist
+\item A garra fica a uma distância $r$ da base com
+\[|L_1 - L_2| \le r \le L_1 + L_2.\]
+\item Aqui: $10 \le r \le 50$ cm.
+\item Os extremos ocorrem com o braço \textbf{esticado} ($\theta_2 = 0^\circ$) ou \textbf{dobrado} ($\theta_2 = 180^\circ$).
+\item Consequência da \textbf{desigualdade triangular} (\emph{Elementos}, I.20) e das \textbf{circunferências} de raio $r_{\min}$ e $r_{\max}$.
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{tikzpicture}[scale=0.55, every node/.style={font=\small}]
+  \fill[ptcolor!20, even odd rule] (0,0) circle (5) (0,0) circle (1);
+  \draw[blue!60!black] (0,0) circle (5);
+  \draw[blue!60!black] (0,0) circle (1);
+  \draw[->] (-5.6,0)--(6.3,0) node[right] {$x$};
+  \draw[->] (0,-5.6)--(0,5.9) node[above] {$y$};
+  \ponto{5,0}; \node[above right, ptcolor] at (5,0) {$50$};
+  \ponto{1,0}; \node[above right, ptcolor] at (1,0) {$10$};
+  \node at (-3.2,3.3) {região alcançável};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{[5 min] 1 unidade do desenho = 10 cm. A região é um anel.}
+\end{frame}
+
+\begin{frame}{Cinemática inversa: duas soluções}
+\begin{columns}[T]
+\begin{column}{0.58\textwidth}
+\small
+Dada a posição $(x,\,y)$, com $r^2 = x^2 + y^2$:
+\[\cos\theta_2 = \frac{r^2 - L_1^2 - L_2^2}{2L_1L_2}, \qquad \theta_2 = \pm\arccos(\cdot)\]
+\[\theta_1 = \operatorname{atan2}(y,x) - \operatorname{atan2}(L_2\sin\theta_2,\; L_1 + L_2\cos\theta_2)\]
+\begin{itemize}
+\tightlist
+\item O sinal $\pm$ dá \textbf{duas configurações}: cotovelo de um lado ou do outro.
+\item Se $|\cos\theta_2| > 1$, o ponto está \textbf{fora do alcance}.
+\item Exemplo $(30;\,20)$: $\cos\theta_2 = 0$, logo $\theta_2 = \pm 90^\circ$, com $\theta_1 = 0^\circ$ ou $67{,}4^\circ$.
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
+  \draw[->] (-0.3,0)--(3.9,0) node[right] {$x$};
+  \draw[->] (0,-0.3)--(0,3.4) node[above] {$y$};
+  \draw[line width=2.5pt, blue!60!black, line cap=round] (0,0)--(3,0)--(3,2);
+  \draw[line width=2.5pt, green!50!black, line cap=round, dashed] (0,0)--(1.154,2.769)--(3,2);
+  \fill (3,2) circle (0.07);
+  \node[right] at (3,2) {$(30;\,20)$};
+  \node[below right, blue!60!black] at (3,0.1) {$\theta_2 = +90^\circ$};
+  \node[above left, green!50!black] at (1.154,2.769) {$\theta_2 = -90^\circ$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{[6 min] Lei dos cossenos aplicada ao triângulo base, junta, garra. Conferir: para theta2 = -90 e theta1 = 67,4 a garra volta a (30, 20).}
+\end{frame}
+
+\begin{frame}{Leitura do manipulador de seis eixos}
+\begin{columns}[T]
+\begin{column}{0.62\textwidth}
+\begin{center}\robo{0.95}\end{center}
+\end{column}
+\begin{column}{0.38\textwidth}
+\begin{itemize}
+\tightlist
+\item \textbf{Base} ($S$), \textbf{elos}, \textbf{juntas} (1 a 6), \textbf{eixos de rotação} e \textbf{ferramenta} ($T$).
+\item Cada junta rotativa contribui com \textbf{uma variável} de movimento, $\theta_i$.
+\item A \textbf{pose} da ferramenta reúne \textbf{posição} e \textbf{orientação}.
+\end{itemize}
+\end{column}
+\end{columns}
+\footnotesize Esquema próprio, sem escala.
+\note{[5 min]}
+\end{frame}
+
+\begin{frame}{Twists e produto de exponenciais (visão geral)}
+\begin{itemize}
+\tightlist
+\item \textbf{Twist} da junta $i$: vetor de seis componentes $\xi_i = (\mathbf{v}_i,\, \boldsymbol{\omega}_i)$, com representação matricial $4 \times 4$, $\hat\xi_i$, usada na exponencial.
+\item \textbf{Junta rotativa:} $\boldsymbol{\omega}_i$ unitário e $\mathbf{v}_i = -\boldsymbol{\omega}_i \times \mathbf{p}_i$, com $\mathbf{p}_i$ um ponto \textbf{qualquer do eixo}.
+\item Eixos paralelos têm $\boldsymbol{\omega}_i$ iguais ou opostos.
+\item Com os eixos expressos em $S$ na configuração inicial e $g_{ST}(0)$ como pose de referência:
+\[g_{ST}(\boldsymbol{\theta}) = e^{\hat\xi_1\theta_1}\, e^{\hat\xi_2\theta_2} \cdots e^{\hat\xi_6\theta_6}\; g_{ST}(0).\]
+\end{itemize}
+\footnotesize Murray, Li e Sastry, caps. 2 e 3. Derivação no apêndice.
+\note{[4 min] Visão geral, sem derivar.}
+\end{frame}
+
+\section{Atividade}
+
+\begin{frame}{Exercício 1: onde está a garra?}
+Braço plano: elos de \textbf{30 cm} e \textbf{20 cm}. Base na origem $(0,0)$; primeiro elo no sentido $+x$. $\theta_2$ é medido a partir do primeiro elo, no sentido anti-horário.
+
+\vspace{0.4em}
+
+\begin{itemize}
+\tightlist
+\item Para $\theta_2 = 90^\circ$ a garra está em $(30,\,20)$ cm, a $\approx 36{,}1$ cm da base.
+\item \textbf{Tarefa (8 min):} preveja a posição da garra para $\theta_2 = 0^\circ$ e para $\theta_2 = 180^\circ$.
+\item \textbf{Confira} em papel quadriculado e depois no código (próximo slide).
+\end{itemize}
+\note{[10 min] Não mostrar as respostas ainda. Cronometrar. Circular entre as duplas.}
+\end{frame}
+
+\begin{frame}{Laboratório: conferir à mão e no código}
+\begin{itemize}
+\tightlist
+\item \textbf{Python (Jupyter no navegador):} \url{https://jupyterlite.github.io/demo/}, com o arquivo \texttt{geometria-euclidiana-lab.ipynb}.
+\item \textbf{Exercício 1:} \texttt{garra(30, 20, 0, 180)} e compare com o seu cálculo.
+\item \textbf{Exercício 2:} \texttt{inversa(30, 20, 40, 10)} (próximos slides).
+\end{itemize}
+\vspace{0.4em}
+\footnotesize Abra o link antes da aula e baixe o notebook ao final.
+\note{[7 min] Plano B: projetar o notebook já executado e comparar com o papel.}
+\end{frame}
+
+\begin{frame}{Discussão do exercício 1}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
+  \draw[->] (-0.3,0)--(5.8,0) node[right] {$x$};
+  \draw[->] (0,-0.3)--(0,2.6) node[above] {$y$};
+  \draw[line width=3pt, blue!60!black, line cap=round] (0,0)--(3,0);
+  \draw[line width=2.5pt, green!50!black, line cap=round] (3,0)--(5,0);
+  \draw[line width=2.5pt, ptcolor, line cap=round] (3,0)--(3,2);
+  \draw[line width=2.5pt, purple, line cap=round, dashed] (3,0.15)--(1,0.15);
+  \node[above right, green!50!black] at (5,0) {$(50,0)$};
+  \node[above right, ptcolor] at (3,2) {$(30,20)$};
+  \node[above left, purple] at (1,0.15) {$(10,0)$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.45\textwidth}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$\theta_2$ & Garra (cm) & Dist. (cm) \\
+\midrule
+$0^\circ$ & $(50,\,0)$ & $50$ \\
+$90^\circ$ & $(30,\,20)$ & $36{,}1$ \\
+$180^\circ$ & $(10,\,0)$ & $10$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+
+Perguntas: o que muda se $\theta_1 \neq 0$? Qual a orientação do segundo elo?
+\end{column}
+\end{columns}
+\note{[5 min] Orientação do segundo elo em relação à base = theta1 + theta2. Bônus: theta1 = 30 e theta2 = 90 dão (16,0; 32,3) cm, e a distância à base continua 36,1 cm.}
+\end{frame}
+
+\begin{frame}{Exercício 2: alcance e posição inversa}
+Mesmo braço (\textbf{30 cm} e \textbf{20 cm}), com $\theta_1$ e $\theta_2$ livres.
+
+\vspace{0.4em}
+
+\begin{enumerate}
+\tightlist
+\item O ponto $(40,\,10)$ cm é \textbf{alcançável}? Compare a distância à base com $10 \le r \le 50$.
+\item Se for, calcule $\theta_2$ (\textbf{duas soluções}) e, para cada uma, $\theta_1$.
+\item \textbf{Confira} no notebook com \texttt{inversa(30, 20, 40, 10)}.
+\item \textbf{Bônus:} e o ponto $(45,\,35)$?
+\end{enumerate}
+\vspace{0.4em}
+\textbf{Tempo:} 8 minutos, em duplas.
+\note{[8 min] Não mostrar as respostas ainda.}
+\end{frame}
+
+\begin{frame}{Discussão do exercício 2}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Passo & Cálculo & Resultado \\
+\midrule
+Distância à base & $r^2 = 40^2 + 10^2 = 1700$ & $r \approx 41{,}2$ cm, dentro de $[10;\,50]$ \\
+$\theta_2$ & $\cos\theta_2 = \dfrac{1700 - 1300}{1200} = \dfrac{1}{3}$ & $\theta_2 = \pm 70{,}5^\circ$ \\
+$\theta_1$ (para $+70{,}5^\circ$) & $\operatorname{atan2}(10,40) - \operatorname{atan2}(18{,}9;\,36{,}7)$ & $\theta_1 \approx -13{,}2^\circ$ \\
+$\theta_1$ (para $-70{,}5^\circ$) & $\operatorname{atan2}(10,40) + \operatorname{atan2}(18{,}9;\,36{,}7)$ & $\theta_1 \approx 41{,}3^\circ$ \\
+Bônus $(45;\,35)$ & $r \approx 57{,}0 > 50$ & \textbf{fora do alcance} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.6em}
+
+\normalsize Conferência: $x = 30\cos\theta_1 + 20\cos(\theta_1 + \theta_2)$ e $y = 30\sin\theta_1 + 20\sin(\theta_1 + \theta_2)$ devolvem $(40;\,10)$ nos dois casos.
+\note{[5 min]}
+\end{frame}
+
+\section{Síntese}
+
+\begin{frame}{Síntese e retomada da pergunta}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+\tightlist
+\item \textbf{Geometria clássica:} arcabouço lógico (definição, postulado, demonstração) e a noção de \textbf{contínuo}.
+\item \textbf{Braço plano:} posição da garra (direta), alcance e duas soluções (inversa).
+\item \textbf{Newton:} liga geometria e movimento, sempre \textbf{com referencial explícito}.
+\item \textbf{Robótica:} twists e exponenciais organizam sistemas com muitas juntas.
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{center}\robo{0.65}\end{center}
+\end{column}
+\end{columns}
+\vspace{0.4em}
+\textbf{Resposta individual (2 linhas):} como se encontra a posição da garra? Em que referencial?
+\note{[6 min] Retomar a lista de palpites do início.}
+\end{frame}
+
+\begin{frame}
+\begin{columns}[c]
+  \begin{column}{0.45\textwidth}
+    \includegraphics[width=\textwidth, height=0.7\textheight, keepaspectratio]{Damasco.jpg}
+  \end{column}
+  \begin{column}{0.45\textwidth}
+    \begin{center}\emph{
+      A geometria é a ciência que contempla a grandeza imóvel e as figuras subsistentes nos corpos, servindo de ponte para que a mente se purifique das impressões materiais grosseiras e contemple as razões puras das coisas.}
+      \raggedleft{\textbf{São João de Damasco}}
+    \end{center}
+  \end{column}
+\end{columns}
+\note{[4 min]}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Referências}
+\footnotesize
+\begin{itemize}
+\item EUCLIDES. \emph{Os Elementos}. Tradução de Irineu Bicudo. São Paulo: Editora UNESP, 2009.
+\item ARISTÓTELES. \emph{Física}, Livro VI, cap. 1. [tradução e edição a completar]
+\item PLOTINO. \emph{Enéadas}, V, 9 [5]. [tradução e edição a completar]
+\item JOÃO DAMASCENO. [obra, edição e passagem a confirmar]
+\item NEWTON, Isaac. \emph{Philosophiae Naturalis Principia Mathematica}. Londres, 1687.
+\item MURRAY, R. M.; LI, Z.; SASTRY, S. S. \emph{A Mathematical Introduction to Robotic Manipulation}. CRC Press, 1994. Caps. 2 e 3.
+\item LYNCH, Kevin M.; PARK, Frank C. \emph{Modern Robotics: Mechanics, Planning, and Control}. Cambridge University Press, 2017.
+\item JCGM 200:2012. \emph{Vocabulário Internacional de Metrologia: conceitos fundamentais e gerais e termos associados (VIM)}.
+\end{itemize}
+\note{[5 min] Abrir para perguntas.}
+\end{frame}
+
+\appendix
+
+\begin{frame}{Complemento: por que o produto de exponenciais funciona}
+\begin{itemize}
+\tightlist
+\item Para \textbf{uma} junta: $g(\theta) = e^{\hat\xi\theta}\, g(0)$. A exponencial é o movimento rígido de rotação em torno do eixo.
+\item Com $n$ juntas e todos os eixos expressos em $S$ na configuração inicial, aplicam-se as exponenciais da \textbf{última à primeira} sobre $g_{ST}(0)$:
+\[g_{ST}(\boldsymbol{\theta}) = e^{\hat\xi_1\theta_1} \cdots e^{\hat\xi_n\theta_n}\, g_{ST}(0).\]
+\item Derivação completa: Murray, Li e Sastry, caps. 2 e 3.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Complemento: Jacobiano espacial}
+\small
+\begin{itemize}
+\tightlist
+\item \textbf{Relação moderna:} $\mathcal{V}_s = J_s(\boldsymbol{\theta})\,\dot{\boldsymbol{\theta}}$, a velocidade instantânea (twist) da ferramenta, expressa no referencial $S$.
+\item Colunas: $J_{s,1} = \xi_1$ e $J_{s,i} = \mathrm{Ad}_{\,e^{\hat\xi_1\theta_1}\cdots e^{\hat\xi_{i-1}\theta_{i-1}}}\,\xi_i$.
+\item A ordem dos componentes do twist varia entre autores: $(\mathbf{v}, \boldsymbol{\omega})$ em Murray et al.; $(\boldsymbol{\omega}, \mathbf{v})$ em Lynch e Park.
+\item \textbf{Braço plano} (velocidade da garra, em $S$):
+\[\dot{\mathbf{p}} = \begin{pmatrix} -L_1 s_1 - L_2 s_{12} & -L_2 s_{12} \\ L_1 c_1 + L_2 c_{12} & L_2 c_{12} \end{pmatrix}\dot{\boldsymbol{\theta}}\]
+com $s_1 = \sin\theta_1$, $c_{12} = \cos(\theta_1 + \theta_2)$ etc.
+\end{itemize}
+\footnotesize Lynch e Park, cap. 5.
+\end{frame}
+
+\begin{frame}[fragile]{Complemento: código em Python (1/2), interseção e posição direta}
+\begin{lstlisting}
+import math
+
+def intersecao(r, s):
+    # retas a*x + b*y = c; devolve (x, y) ou None se paralelas
+    (a1, b1, c1), (a2, b2, c2) = r, s
+    D = a1*b2 - a2*b1
+    if abs(D) < 1e-9:
+        return None
+    return ((c1*b2 - c2*b1)/D, (a1*c2 - a2*c1)/D)
+
+def garra(L1, L2, th1, th2):
+    # posicao da garra (cm); angulos em graus, anti-horario
+    t1, t12 = math.radians(th1), math.radians(th1 + th2)
+    return (L1*math.cos(t1) + L2*math.cos(t12),
+            L1*math.sin(t1) + L2*math.sin(t12))
+
+print(intersecao((1, 1, 7), (1, -1, 1)))   # (4.0, 3.0)
+print(garra(30, 20, 0, 180))               # (10.0, ~0.0)
+\end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Complemento: código em Python (2/2), posição inversa}
+\begin{lstlisting}
+def inversa(L1, L2, x, y):
+    # devolve [(th1, th2), (th1, th2)] em graus, ou None se fora do alcance
+    c2 = (x*x + y*y - L1*L1 - L2*L2) / (2*L1*L2)
+    if abs(c2) > 1:
+        return None
+    solucoes = []
+    for sinal in (+1, -1):
+        th2 = sinal * math.acos(c2)
+        th1 = math.atan2(y, x) - math.atan2(L2*math.sin(th2), L1 + L2*math.cos(th2))
+        solucoes.append((math.degrees(th1), math.degrees(th2)))
+    return solucoes
+
+print(inversa(30, 20, 40, 10))   # [(-13.18, 70.53), (41.25, -70.53)]
+print(inversa(30, 20, 45, 35))   # None: fora do alcance
+\end{lstlisting}
+\end{frame}
+
+\end{document}

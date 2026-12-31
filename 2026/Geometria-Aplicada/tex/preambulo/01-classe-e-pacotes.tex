@@ -1,0 +1,24 @@
+\documentclass[11pt,ignorenonframetext,aspectratio=169]{beamer}
+\usepackage{pgfpages}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+\else
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\usetheme[]{Antibes}
+\setbeamertemplate{navigation symbols}{}
+\widowpenalties 1 10000
+\raggedbottom
+\usepackage{booktabs,array}
+\usepackage{listings}
+\usepackage{mathtools}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,angles,quotes,arrows.meta}

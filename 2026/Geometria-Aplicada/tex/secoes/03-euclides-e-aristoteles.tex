@@ -1,0 +1,121 @@
+\section{Euclides e Aristóteles}
+
+\begin{frame}{Ponto e linha em Euclides}
+\begin{columns}[c]
+  \begin{column}{0.5\textwidth}
+    \emph{Elementos}, Livro I, Definições I a III:
+    \vspace{0.4em}
+    \begin{enumerate}
+    \tightlist
+    \item \textbf{Ponto} é aquilo que não tem partes.
+    \item \textbf{Linha} é comprimento sem largura.
+    \item As \textbf{extremidades de uma linha} são pontos.
+    \end{enumerate}
+    \vspace{0.6em}
+    O ponto já aparece aqui como \textbf{limite} da linha.
+    \vspace{0.6em}
+
+    \footnotesize Euclides, \emph{Os Elementos}, trad. Irineu Bicudo (UNESP, 2009).
+  \end{column}
+  \begin{column}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=0.7\textheight, keepaspectratio]{Euclid.jpg}
+  \end{column}
+\end{columns}
+\note{[3 min]}
+\end{frame}
+
+\begin{frame}{Os cinco postulados (resumo)}
+\begin{enumerate}
+\tightlist
+\item É possível traçar uma reta ligando dois pontos.
+\item Um segmento pode ser prolongado indefinidamente.
+\item Dado um centro e um raio, pode-se traçar uma circunferência.
+\item Todos os ângulos retos são iguais.
+\item \textbf{Postulado das paralelas:} por um ponto fora de uma reta passa uma única paralela a ela.
+\end{enumerate}
+\vspace{0.6em}
+Usamos o \textbf{1} nas retas por dois pontos, o \textbf{3} nas circunferências do alcance do braço, e o \textbf{5} nos ângulos entre paralelas.
+\note{[3 min] Paráfrase dos postulados do Livro I.}
+\end{frame}
+
+\begin{frame}{Ponto e linha em Aristóteles}
+\begin{columns}[c]
+  \begin{column}{0.45\textwidth}
+    \centering
+    \includegraphics[width=\textwidth, height=0.7\textheight, keepaspectratio]{Aristoteles.jpg}
+  \end{column}
+  \begin{column}{0.5\textwidth}
+    \emph{Física}, Livro VI, cap. I:
+    \begin{itemize}
+    \tightlist
+    \item O \textbf{contínuo} divide-se sempre em partes que ainda são divisíveis.
+    \item Pontos são indivisíveis: para se tocarem teriam de coincidir inteiros, e nunca formariam \textbf{extensão} lado a lado.
+    \item Logo, a linha \textbf{não é composta de pontos}.
+    \item O ponto é \textbf{limite}, \textbf{divisão} ou \textbf{interseção}, e nunca o ``tijolo'' da linha.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\note{[4 min] Contraste honesto: a matemática moderna (Cantor, Dedekind) trata a reta como conjunto de pontos e é consistente. Aqui adotamos a leitura aristotélica por seu valor didático.}
+\end{frame}
+
+\begin{frame}{Da visão filosófica à prática de engenharia}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+\tightlist
+\item \textbf{Ponto:} nó de treliça, centro de furo, marco topográfico. A marca desenhada é só um sinal.
+\item \textbf{Linha e segmento:} eixo de viga, aresta de peça; descritos por \textbf{equação e orientação}, sem listar pontos.
+\item \textbf{Modelagem computacional:} uma reta pode ser dada por $a\,x + b\,y = c$. O ponto de cruzamento \textbf{nasce} do encontro de duas retas.
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \draw[thick] (-0.3,0)--(4.6,0) node[right] {$r$};
+  \draw[thick] (1.2,-1.3)--(3.2,1.6) node[above] {$s$};
+  \coordinate (P) at (intersection of -0.3,0--4.6,0 and 1.2,-1.3--3.2,1.6);
+  \ponto{P}; \node[below right, ptcolor] at (P) {$P = r \cap s$};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\note{[4 min]}
+\end{frame}
+
+\begin{frame}{Definição, postulado e proposição demonstrada}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\begin{block}{Definição}
+Objeto conceitual primário.
+
+\emph{Ponto é aquilo que não tem partes.} (Livro I, def. 1)
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{Postulado}
+Assumido sem demonstração.
+
+\emph{É possível traçar uma reta ligando dois pontos.} (Livro I, post. 1)
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{Proposição}
+Conclusão demonstrada.
+
+\emph{Livro I, prop. 47:} no triângulo retângulo, o quadrado do lado oposto ao ângulo reto é igual à soma dos quadrados dos outros dois.
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.6em}
+Vamos \textbf{usar} a proposição 47 para calcular distâncias, e a proposição 20 (desigualdade triangular) para o alcance do braço.
+\note{[3 min]}
+\end{frame}
+
+\begin{frame}{Para discutir (4 min)}
+\begin{itemize}
+\item Se a linha fosse feita de pontos, \textbf{quantos pontos cabem num traço de 1 mm}?
+\item Se não é feita de pontos, \textbf{o que é um ponto}?
+\item Em que situações da sua área o ponto é \textbf{marca}, e em quais é \textbf{limite} ou \textbf{interseção}?
+\end{itemize}
+\note{[4 min] Discussão aberta em duplas e depois com a turma.}
+\end{frame}
+

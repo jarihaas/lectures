@@ -1,0 +1,47 @@
+% marca do ponto: apenas um sinal grafico
+\newcommand{\ponto}[1]{\fill[ptcolor] (#1) circle (1.4pt)}
+% esquema proprio do manipulador de seis eixos
+\newcommand{\robo}[1]{%
+\begin{tikzpicture}[scale=#1, every node/.style={font=\small}]
+  \fill[gray!60] (-0.7,-0.3) rectangle (0.7,0);
+  \node[below] at (0,-0.3) {Base $S$};
+  \draw[line width=4pt, blue!60!black, line cap=round]
+    (0,0.5)--(0,1.8)--(1.9,3.0)--(3.3,3.0)--(4.0,2.5)--(4.6,2.0);
+  \draw[line width=4pt, gray!70] (0,0)--(0,0.5);
+  \foreach \x/\y/\n in {0/0.5/1, 0/1.8/2, 1.9/3.0/3, 3.3/3.0/4, 4.0/2.5/5, 4.6/2.0/6}{
+    \draw[fill=white, thick] (\x,\y) circle (0.17) node[font=\scriptsize] {\n};}
+  \draw[-{Stealth}, thick, ptcolor] (4.6,2.0)--(5.3,1.55) node[right] {Ferramenta $T$};
+\end{tikzpicture}}
+% braco plano (L1 = 30 cm, L2 = 20 cm, theta2 = 112 graus); 1 unidade = 10 cm
+\newcommand{\bracoplano}{%
+\begin{tikzpicture}[every node/.style={font=\small}]
+  \coordinate (J) at (3,0);
+  \coordinate (E) at (4.1,0);
+  \coordinate (G) at (2.25,1.85);
+  \draw[->] (-0.4,0)--(4.6,0) node[right] {$x$};
+  \draw[->] (0,-0.4)--(0,3.0) node[above] {$y$};
+  \draw[line width=3pt, blue!60!black, line cap=round] (0,0)--(J);
+  \draw[line width=3pt, ptcolor, line cap=round] (J)--(G);
+  \draw[fill=white, thick] (0,0) circle (0.12);
+  \draw[fill=white, thick] (J) circle (0.12);
+  \fill (G) circle (0.08);
+  \node[below] at (1.5,-0.1) {$L_1 = 30$ cm};
+  \node[left] at (2.5,1.0) {$L_2 = 20$ cm};
+  \node[above left] at (0,0) {Base $(0,0)$};
+  \node[above] at (G) {Garra $(22{,}5;\, 18{,}5)$ cm};
+  \pic[draw, "$\theta_2$", angle radius=6mm, angle eccentricity=1.6] {angle=E--J--G};
+\end{tikzpicture}}
+% esquema da construcao poligonal de Newton com n segmentos
+\newcommand{\poligono}[1]{%
+\begin{tikzpicture}[scale=0.75]
+  \draw[gray, dashed] (20:2.6) arc (20:140:2.6);
+  \pgfmathtruncatemacro{\nm}{#1-1}
+  \foreach \i in {0,...,\nm}{
+    \pgfmathsetmacro{\a}{20+120*\i/#1}
+    \pgfmathsetmacro{\b}{20+120*(\i+1)/#1}
+    \draw[thick, blue!60!black] (\a:2.6) -- (\b:2.6);
+    \draw[thin] (0,0) -- (\a:2.6);}
+  \draw[thin] (0,0) -- (140:2.6);
+  \fill (0,0) circle (1.5pt) node[below] {$C$};
+\end{tikzpicture}}
+

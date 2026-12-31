@@ -1,0 +1,80 @@
+\section{Newton e movimento}
+
+\begin{frame}{Primeira lei e referencial inercial}
+\begin{itemize}
+\tightlist
+\item \textbf{Primeira lei:} em um referencial inercial, se a força externa resultante é nula, uma partícula permanece em \textbf{repouso} ou em \textbf{movimento retilíneo uniforme}.
+\item \textbf{Espaço absoluto:} conceito histórico de Newton.
+\item Neste curso, $S$ é o \textbf{referencial fixo na base do robô}, tratado como inercial para os nossos fins.
+\item Toda posição ou velocidade só tem sentido \textbf{com o referencial indicado}.
+\end{itemize}
+\footnotesize Newton, \emph{Principia} (1687), Leis do Movimento.
+\note{[5 min] A Terra gira: a base do robô só é inercial de forma aproximada.}
+\end{frame}
+
+\begin{frame}{Segunda e terceira leis}
+\begin{itemize}
+\tightlist
+\item \textbf{Segunda lei:} a força resultante produz aceleração, $\mathbf{F} = m\,\mathbf{a}$ (massa constante). A aceleração tem a direção da força resultante.
+\item \textbf{Terceira lei:} as forças entre dois corpos têm mesmo módulo e sentidos opostos.
+\item \textbf{No braço:} o motor aplica um \textbf{torque} na junta; a reação atua na estrutura que o sustenta.
+\item Hoje ficamos na \textbf{geometria da configuração}. Forças e torques pertencem à dinâmica.
+\end{itemize}
+\footnotesize Newton, \emph{Principia} (1687), Leis II e III.
+\note{[5 min]}
+\end{frame}
+
+\begin{frame}{Lema I e Proposição I: do discreto ao contínuo}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\begin{itemize}
+\tightlist
+\item \textbf{Lema I} (Seção I): passagem ao limite de razões entre grandezas que tendem à igualdade.
+\item \textbf{Proposição I} (Seção II): com impulsos dirigidos a um centro $C$ em intervalos iguais, as áreas varridas são \textbf{proporcionais aos tempos} (lei das áreas).
+\item A construção é \textbf{poligonal}: com mais segmentos, o polígono se aproxima da trajetória curva.
+\end{itemize}
+\end{column}
+\begin{column}{0.27\textwidth}
+\begin{center}\poligono{4}\\[2pt]{\footnotesize 4 segmentos}\end{center}
+\end{column}
+\begin{column}{0.27\textwidth}
+\begin{center}\poligono{8}\\[2pt]{\footnotesize 8 segmentos}\end{center}
+\end{column}
+\end{columns}
+\footnotesize Esquemas ilustrativos, sem escala.
+\note{[5 min]}
+\end{frame}
+
+\begin{frame}{Configuração, movimento e forças}
+\begin{columns}[T]
+\begin{column}{0.32\textwidth}
+\begin{block}{Configuração}
+\textbf{Onde está?}
+
+Ângulos $\theta_1, \theta_2$ e posição da garra.
+
+\emph{Foco desta aula.}
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{Movimento}
+\textbf{Como muda?}
+
+Velocidades $\dot\theta_1, \dot\theta_2$ e velocidade da garra.
+
+\emph{Jacobiano (apêndice).}
+\end{block}
+\end{column}
+\begin{column}{0.32\textwidth}
+\begin{block}{Forças}
+\textbf{Por que muda?}
+
+Forças e torques; leis de Newton.
+
+\emph{Fora do escopo.}
+\end{block}
+\end{column}
+\end{columns}
+\note{[5 min]}
+\end{frame}
+

@@ -1,0 +1,100 @@
+\section{Atividade}
+
+\begin{frame}{Exercício 1: onde está a garra?}
+Braço plano: elos de \textbf{30 cm} e \textbf{20 cm}. Base na origem $(0,0)$; primeiro elo no sentido $+x$. $\theta_2$ é medido a partir do primeiro elo, no sentido anti-horário.
+
+\vspace{0.4em}
+
+\begin{itemize}
+\tightlist
+\item Para $\theta_2 = 90^\circ$ a garra está em $(30,\,20)$ cm, a $\approx 36{,}1$ cm da base.
+\item \textbf{Tarefa (8 min):} preveja a posição da garra para $\theta_2 = 0^\circ$ e para $\theta_2 = 180^\circ$.
+\item \textbf{Confira} em papel quadriculado e depois no código (próximo slide).
+\end{itemize}
+\note{[10 min] Não mostrar as respostas ainda. Cronometrar. Circular entre as duplas.}
+\end{frame}
+
+\begin{frame}{Laboratório: conferir à mão e no código}
+\begin{itemize}
+\tightlist
+\item \textbf{Python (Jupyter no navegador):} \url{https://jupyterlite.github.io/demo/}, com o arquivo \texttt{geometria-euclidiana-lab.ipynb}.
+\item \textbf{Exercício 1:} \texttt{garra(30, 20, 0, 180)} e compare com o seu cálculo.
+\item \textbf{Exercício 2:} \texttt{inversa(30, 20, 40, 10)} (próximos slides).
+\end{itemize}
+\vspace{0.4em}
+\footnotesize Abra o link antes da aula e baixe o notebook ao final.
+\note{[7 min] Plano B: projetar o notebook já executado e comparar com o papel.}
+\end{frame}
+
+\begin{frame}{Discussão do exercício 1}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{tikzpicture}[scale=0.85, every node/.style={font=\small}]
+  \draw[->] (-0.3,0)--(5.8,0) node[right] {$x$};
+  \draw[->] (0,-0.3)--(0,2.6) node[above] {$y$};
+  \draw[line width=3pt, blue!60!black, line cap=round] (0,0)--(3,0);
+  \draw[line width=2.5pt, green!50!black, line cap=round] (3,0)--(5,0);
+  \draw[line width=2.5pt, ptcolor, line cap=round] (3,0)--(3,2);
+  \draw[line width=2.5pt, purple, line cap=round, dashed] (3,0.15)--(1,0.15);
+  \node[above right, green!50!black] at (5,0) {$(50,0)$};
+  \node[above right, ptcolor] at (3,2) {$(30,20)$};
+  \node[above left, purple] at (1,0.15) {$(10,0)$};
+\end{tikzpicture}
+\end{column}
+\begin{column}{0.45\textwidth}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$\theta_2$ & Garra (cm) & Dist. (cm) \\
+\midrule
+$0^\circ$ & $(50,\,0)$ & $50$ \\
+$90^\circ$ & $(30,\,20)$ & $36{,}1$ \\
+$180^\circ$ & $(10,\,0)$ & $10$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.3em}
+
+Perguntas: o que muda se $\theta_1 \neq 0$? Qual a orientação do segundo elo?
+\end{column}
+\end{columns}
+\note{[5 min] Orientação do segundo elo em relação à base = theta1 + theta2. Bônus: theta1 = 30 e theta2 = 90 dão (16,0; 32,3) cm, e a distância à base continua 36,1 cm.}
+\end{frame}
+
+\begin{frame}{Exercício 2: alcance e posição inversa}
+Mesmo braço (\textbf{30 cm} e \textbf{20 cm}), com $\theta_1$ e $\theta_2$ livres.
+
+\vspace{0.4em}
+
+\begin{enumerate}
+\tightlist
+\item O ponto $(40,\,10)$ cm é \textbf{alcançável}? Compare a distância à base com $10 \le r \le 50$.
+\item Se for, calcule $\theta_2$ (\textbf{duas soluções}) e, para cada uma, $\theta_1$.
+\item \textbf{Confira} no notebook com \texttt{inversa(30, 20, 40, 10)}.
+\item \textbf{Bônus:} e o ponto $(45,\,35)$?
+\end{enumerate}
+\vspace{0.4em}
+\textbf{Tempo:} 8 minutos, em duplas.
+\note{[8 min] Não mostrar as respostas ainda.}
+\end{frame}
+
+\begin{frame}{Discussão do exercício 2}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Passo & Cálculo & Resultado \\
+\midrule
+Distância à base & $r^2 = 40^2 + 10^2 = 1700$ & $r \approx 41{,}2$ cm, dentro de $[10;\,50]$ \\
+$\theta_2$ & $\cos\theta_2 = \dfrac{1700 - 1300}{1200} = \dfrac{1}{3}$ & $\theta_2 = \pm 70{,}5^\circ$ \\
+$\theta_1$ (para $+70{,}5^\circ$) & $\operatorname{atan2}(10,40) - \operatorname{atan2}(18{,}9;\,36{,}7)$ & $\theta_1 \approx -13{,}2^\circ$ \\
+$\theta_1$ (para $-70{,}5^\circ$) & $\operatorname{atan2}(10,40) + \operatorname{atan2}(18{,}9;\,36{,}7)$ & $\theta_1 \approx 41{,}3^\circ$ \\
+Bônus $(45;\,35)$ & $r \approx 57{,}0 > 50$ & \textbf{fora do alcance} \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.6em}
+
+\normalsize Conferência: $x = 30\cos\theta_1 + 20\cos(\theta_1 + \theta_2)$ e $y = 30\sin\theta_1 + 20\sin(\theta_1 + \theta_2)$ devolvem $(40;\,10)$ nos dois casos.
+\note{[5 min]}
+\end{frame}
+
